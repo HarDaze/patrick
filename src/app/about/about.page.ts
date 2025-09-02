@@ -1,22 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular/standalone';
-import { HeaderComponent } from '../components/header/header.component';
-import { NavigationComponent } from '../components/navigation/navigation.component';
+import { Students } from '../services/students';
+
+import {
+  IonContent, IonHeader, IonTitle, IonToolbar,
+  IonList, IonItem, IonLabel, IonButtons, IonBackButton } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-about',
+  standalone: true,
+  imports: [
+    CommonModule,
+    IonContent, IonHeader, IonTitle, IonToolbar,
+    IonList, IonItem, IonLabel, IonButtons,
+  ],
   templateUrl: './about.page.html',
   styleUrls: ['./about.page.scss'],
-  standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, HeaderComponent, NavigationComponent]
 })
-export class AboutPage implements OnInit {
-
-  constructor() { }
-
-  ngOnInit() {
+export class AboutPage {
+  constructor(public students: Students) {
+    console.log('Student list:', this.students.studentList());
   }
-
 }
